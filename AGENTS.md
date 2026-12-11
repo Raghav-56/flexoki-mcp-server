@@ -12,7 +12,7 @@
 
 ## Test
 
-Use Node 22 (verified with 22.24). The package itself declares Node 18 or newer, but `npm test` passes the quoted glob `tests/**/*.test.ts` to `node --test` and needs `--import`, so use Node 22 or later for development.
+Use Node 22 (verified with 22.24). The package itself declares Node 18 or newer, but `npm test` relies on `node --test` expanding `tests/**/*.test.ts` itself (npm's shell finds no match and passes it through) and on `--import`, so use Node 22 or later for development.
 
 ```sh
 npm ci
