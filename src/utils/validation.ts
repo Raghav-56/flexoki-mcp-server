@@ -42,7 +42,7 @@ function formatZodIssues(error: z.ZodError): string {
  * summary of every validation failure instead of throwing.
  */
 export function parseToolInput<T>(
-  schema: z.ZodType<T, z.ZodTypeDef, unknown>,
+  schema: z.ZodType<T, unknown>,
   rawInput: unknown
 ): { ok: true; data: T } | { ok: false; error: ToolErrorResult } {
   let parsed: unknown;
