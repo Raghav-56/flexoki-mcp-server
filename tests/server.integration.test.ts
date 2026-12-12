@@ -45,4 +45,22 @@ describe('mcp server integration', () => {
       assert.ok((setupGuide.messages?.length ?? 0) > 0);
     });
   });
+
+  it('publishes closed input schemas and rejects unknown arguments', async () => {
+    await withClient(async (client) => {
+      const { tools } = await client.listTools();
+      assert.equal(tools.length, 3);
+      for (const tool of tools) {
+        assert.equal(tool.inputSchema.additionalProperties, false, tool.name);
+      }
+
+      const result = await client.callTool({
+        name: 'generate-tailwind-config',
+        arguments: { version: 'v3', tailwindVerison: 'v3' },
+      });
+      assert.equal(result.isError, true);
+      const text = (result.content as Array<{ type: string; text?: string }>)[0]?.text ?? '';
+      assert.match(text, /tailwindVerison/);
+    });
+  });
 });
